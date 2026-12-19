@@ -12,6 +12,7 @@ import {
   Home,
   Info,
   Laptop,
+  Newspaper,
   Repeat,
   Rocket,
   ShieldCheck,
@@ -26,6 +27,7 @@ export const NAV = [
   { href: '/quizzes', label: 'Quizzes', icon: HelpCircle },
   { href: '/transfer', label: 'Transfer Hub', icon: Repeat },
   { href: '/referral', label: 'Referral', icon: Briefcase },
+  { href: '/blog', label: 'Blog', icon: Newspaper },
   { href: '/about', label: 'About', icon: Info },
 ];
 
@@ -35,6 +37,7 @@ export const ADMIN_NAV = [
   { href: '/admin/raw', label: 'Raw', icon: Database },
   { href: '/admin/campus-ambassador', label: 'Campus Ambassador', icon: Users },
   { href: '/admin/college-manager', label: 'College Manager', icon: GraduationCap },
+  { href: '/admin/blog-manager', label: 'Blog Manager', icon: Newspaper },
   { href: '/admin/virtual-internship-manager', label: 'Virtual Internship Manager', icon: Laptop },
   { href: '/admin/industry-internship-manager', label: 'Industry Internship Manager', icon: Building2 },
   { href: '/manage/mentors', label: 'Mentors', icon: Headset },

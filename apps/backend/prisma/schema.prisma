@@ -231,16 +231,16 @@ model User {
   reportsAgainst Report[]   @relation("ReportedUser")
   auditLogs      AuditLog[]
 
-  referralsPosted      Referral[]
-  profileLead          ProfileLead?
-  referralCode         ReferralCode?
+  referralsPosted Referral[]
+  profileLead     ProfileLead?
+  referralCode    ReferralCode?
 
   // Who referred this user in (resolved from a ?ref=<code> link at signup),
   // and the reverse: everyone this user has referred in. Set once, at
   // account creation, never re-assigned.
   referredById                String?
   referredBy                  User?                        @relation("UserReferrals", fields: [referredById], references: [id], onDelete: SetNull)
-  referrals                   User[]                        @relation("UserReferrals")
+  referrals                   User[]                       @relation("UserReferrals")
   campusAmbassadorApplication CampusAmbassadorApplication?
 
   certificates                 Certificate[]
@@ -1267,8 +1267,8 @@ model Certificate {
   sourceType    CertificateSourceType
   sourceId      String // id of the record that earned this certificate (historical: a
   // now-removed TrackAEnrollment/TrackBApplication row, or a VirtualInternshipEnrollment)
-  issuedAt DateTime @default(now())
-  metadata Json? // rendering details, shape depends on sourceType
+  issuedAt      DateTime              @default(now())
+  metadata      Json? // rendering details, shape depends on sourceType
   revokedAt     DateTime?
 
   @@unique([sourceType, sourceId]) // one certificate per enrollment/application
@@ -1366,4 +1366,42 @@ model Complaint {
 
   @@index([status, createdAt])
   @@map("complaints")
+}
+
+// ---------------------------------------------------------------------------
+// Blog — editorial, SEO-focused articles written by platform admins. Every
+// article cites official (government / statutory body) sources, stored in
+// `sources`, and an FAQ list that is also emitted as FAQPage structured data.
+// ---------------------------------------------------------------------------
+
+enum BlogCategory {
+  STUDENT_SUPPORT // mentorship, academic help, scholarships, career guidance
+  STUDENT_OPPORTUNITIES // internships, research, projects, competitions, startups
+  STUDENT_OUTCOMES // placements, higher studies, innovation, achievements
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id         String       @id @default(cuid())
+  slug       String       @unique
+  title      String
+  excerpt    String // 1–2 sentence summary; also the meta description
+  body       String // Markdown
+  category   BlogCategory
+  tags       String[]     @default([])
+  sources    Json         @default("[]") // [{ title, url }]
+  faqs       Json         @default("[]") // [{ question, answer }]
+  authorName String       @default("EduBridge Editorial Team")
+  status     BlogStatus   @default(DRAFT)
+
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, category, publishedAt])
+  @@map("blog_posts")
 }
