@@ -29,6 +29,7 @@ import { InternshipListingsModule } from './internship-listings/internship-listi
 import { VirtualInternshipModule } from './virtual-internship/virtual-internship.module';
 import { QuizzesModule } from './quizzes/quizzes.module';
 import { SearchModule } from './search/search.module';
+import { BlogModule } from './blog/blog.module';
 import { HealthModule } from './health/health.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -97,6 +98,7 @@ import { AppThrottlerGuard } from './common/guards/throttler.guard';
     VirtualInternshipModule,
     QuizzesModule,
     SearchModule,
+    BlogModule,
     HealthModule,
   ],
   providers: [
